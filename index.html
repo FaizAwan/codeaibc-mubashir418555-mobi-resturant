@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mobi Restaurant</title>
+<link rel="stylesheet" href="./css/style.css">
+<script defer src="./js/app.js"></script>
+</head>
+<body>
+<header class="top-bar" role="banner">
+<div class="logo">Mobi Restaurant</div>
+<nav class="nav-links" aria-label="Main navigation">
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#gallery">Gallery</a>
+<a href="#specials">Special Dishes</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<button id="cartBtn" aria-label="Cart" class="icon-btn">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h-2l-3 9v2h2l1 3h14l1-3h2v-2l-3-9h-2m-9 2h8l2.4 7h-12.8l2.4-7z"/></svg>
+<span id="cartCount" class="badge">0</span>
+</button>
+<button id="adminLoginBtn" class="icon-btn" aria-label="Admin login">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5m0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+</button>
+</nav>
+</header>
+<section id="home" class="hero" aria-label="Hero">
+<video class="hero-bg" autoplay muted loop playsinline>
+<source src="https://cdn.pixabay.com/video/2022/03/03/151880-726842819_small.mp4" type="video/mp4">
+</video>
+<div class="hero-content">
+<h1>Mobi Restaurant</h1>
+<p class="tagline">Fine dining, unforgettable flavors</p>
+<button class="cta-btn" id="orderNowBtn">Order Now</button>
+</div>
+</section>
+<section id="menu" class="section" aria-labelledby="menu-heading">
+<h2 id="menu-heading">Our Menu</h2>
+<div class="menu-controls">
+<input type="search" id="searchInput" placeholder="Search dishes…" aria-label="Search dishes">
+<select id="categoryFilter" aria-label="Filter by category">
+<option value="All">All Categories</option>
+</select>
+</div>
+<div id="menuList" class="grid"></div>
+</section>
+<section id="specials" class="section" aria-labelledby="specials-heading">
+<h2 id="specials-heading">Chef's Specials</h2>
+<div id="specialsList" class="grid"></div>
+</section>
+<section id="deal" class="section deal-section" aria-labelledby="deal-heading">
+<h2 id="deal-heading">Today's Deal</h2>
+<div class="deal-content">
+<div id="dealInfo"></div>
+<div id="dealTimer" class="timer"></div>
+</div>
+</section>
+<section id="gallery" class="section" aria-labelledby="gallery-heading">
+<h2 id="gallery-heading">Gallery</h2>
+<div id="galleryGrid" class="grid"></div>
+</section>
+<section id="reviews" class="section" aria-labelledby="reviews-heading">
+<h2 id="reviews-heading">Customer Reviews</h2>
+<div id="reviewsList" class="grid"></div>
+</section>
+<section id="contact" class="section" aria-labelledby="contact-heading">
+<h2 id="contact-heading">Reserve a Table / Order</h2>
+<form id="orderForm" class="form">
+<fieldset>
+<legend>Personal Details</legend>
+<label>
+Name
+<input type="text" name="name" required>
+</label>
+<label>
+Mobile
+<input type="tel" name="mobile" pattern="[0-9]{10}" required>
+</label>
+<label>
+Address
+<input type="text" name="address" required>
+</label>
+<label>
+Delivery / Pickup
+<select name="delivery" required>
+<option value="Delivery">Delivery</option>
+<option value="Pickup">Pickup</option>
+</select>
+</label>
+</fieldset>
+<fieldset>
+<legend>Order Summary</legend>
+<div id="orderSummary"></div>
+</fieldset>
+<fieldset>
+<legend>Payment</legend>
+<label>
+<select name="payment" required>
+<option value="COD">Cash on Delivery</option>
+<option value="JazzCash">JazzCash</option>
+<option value="Easypaisa">Easypaisa</option>
+</select>
+</label>
+</fieldset>
+<button type="submit" class="cta-btn">Place Order</button>
+</form>
+</section>
+<footer class="footer" role="contentinfo">
+<p>© 2024 Mobi Restaurant. All rights reserved.</p>
+<p>Created by Muhammad Mubashir Ameen Sanjrani Baloch</p>
+</footer>
+<div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+<div class="modal-content">
+<h2 id="adminModalTitle">Admin Panel</h2>
+<button class="close-btn" aria-label="Close">&times;</button>
+<div class="admin-tabs">
+<button data-tab="dishes" class="tab active">Dishes</button>
+<button data-tab="specials" class="tab">Specials</button>
+<button data-tab="gallery" class="tab">Gallery</button>
+<button data-tab="orders" class="tab">Orders</button>
+</div>
+<div class="tab-content" id="tabDishes">
+<h3>Add / Edit Dish</h3>
+<form id="dishForm" class="admin-form">
+<label>Name<input type="text" name="name" required></label>
+<label>Category<select name="category" required>
+<option>Starters</option>
+<option>BBQ</option>
+<option>Karahi</option>
+<option>Biryani & Rice</option>
+<option>Fast Food</option>
+<option>Chinese</option>
+<option>Desserts</option>
+<option>Drinks</option>
+</select></label>
+<label>Description<textarea name="description" required></textarea></label>
+<label>Price (Rs)<input type="number" name="price" min="0" required></label>
+<label>Veg?<input type="checkbox" name="veg"></label>
+<label>Spicy?<input type="checkbox" name="spicy"></label>
+<label>Image URL<input type="url" name="image" required></label>
+<button type="submit" class="cta-btn">Save Dish</button>
+</form>
+<table id="dishesTable" class="admin-table"></table>
+</div>
+<div class="tab-content hidden" id="tabSpecials">
+<h3>Chef's Specials</h3>
+<form id="specialForm" class="admin-form">
+<label>Name<input type="text" name="name" required></label>
+<label>Discounted Price (Rs)<input type="number" name="price" min="0" required></label>
+<label>Original Price (Rs)<input type="number" name="original" min="0"></label>
+<label>Image URL<input type="url" name="image" required></label>
+<button type="submit" class="cta-btn">Save Special</button>
+</form>
+<table id="specialsTable" class="admin-table"></table>
+</div>
+<div class="tab-content hidden" id="tabGallery">
+<h3>Gallery Media</h3>
+<form id="mediaForm" class="admin-form">
+<label>Type<select name="type" required>
+<option value="photo">Photo</option>
+<option value="video">Video</option>
+</select></label>
+<label>URL<input type="url" name="url" required></label>
+<label>Caption<textarea name="caption"></textarea></label>
+<button type="submit" class="cta-btn">Add Media</button>
+</form>
+<table id="galleryTable" class="admin-table"></table>
+</div>
+<div class="tab-content hidden" id="tabOrders">
+<h3>Incoming Orders</h3>
+<table id="ordersTable" class="admin-table"></table>
+</div>
+</div>
+</div>
+</body>
+</html>
